@@ -1,17 +1,17 @@
 <?php
 
-namespace App\Actions\Ookla;
+namespace App\Actions\LibreSpeed;
 
 use App\Enums\ResultService;
 use App\Enums\ResultStatus;
 use App\Events\SpeedtestWaiting;
 use App\Jobs\CheckForInternetConnectionJob;
-use App\Jobs\Ookla\BenchmarkSpeedtestJob;
-use App\Jobs\Ookla\CompleteSpeedtestJob;
-use App\Jobs\Ookla\RunSpeedtestJob;
-use App\Jobs\Ookla\SelectSpeedtestServerJob;
-use App\Jobs\Ookla\SkipSpeedtestJob;
-use App\Jobs\Ookla\StartSpeedtestJob;
+use App\Jobs\LibreSpeed\BenchmarkSpeedtestJob;
+use App\Jobs\LibreSpeed\CompleteSpeedtestJob;
+use App\Jobs\LibreSpeed\RunSpeedtestJob;
+use App\Jobs\LibreSpeed\SelectSpeedtestServerJob;
+use App\Jobs\LibreSpeed\SkipSpeedtestJob;
+use App\Jobs\LibreSpeed\StartSpeedtestJob;
 use App\Models\Result;
 use Illuminate\Bus\Batch;
 use Illuminate\Support\Facades\Bus;
@@ -27,7 +27,7 @@ class RunSpeedtest
     {
         $result = Result::create([
             'data->server->id' => $serverId,
-            'service' => ResultService::Ookla,
+            'service' => ResultService::LibreSpeed,
             'status' => ResultStatus::Waiting,
             'scheduled' => $scheduled,
             'dispatched_by' => $dispatchedBy,
@@ -47,7 +47,7 @@ class RunSpeedtest
             ],
         ])->catch(function (Batch $batch, ?Throwable $e) {
             Log::error(sprintf('Speedtest batch "%s" failed for an unknown reason.', $batch->id));
-        })->name('Ookla Speedtest')->dispatch();
+        })->name('LibreSpeed Speedtest')->dispatch();
 
         return $result;
     }

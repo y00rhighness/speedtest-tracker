@@ -2,8 +2,8 @@
 
 namespace App\Livewire\Topbar;
 
-use App\Actions\GetOoklaSpeedtestServers;
-use App\Actions\Ookla\RunSpeedtest;
+use App\Actions\GetLibreSpeedSpeedtestServers;
+use App\Actions\LibreSpeed\RunSpeedtest;
 use App\Helpers\Ookla;
 use Filament\Actions\Action;
 use Filament\Actions\Concerns\InteractsWithActions;
@@ -45,7 +45,7 @@ class Actions extends Component implements HasActions, HasForms
                     ->options(function (): array {
                         return array_filter([
                             __('results.manual_servers') => Ookla::getConfigServers(),
-                            __('results.closest_servers') => GetOoklaSpeedtestServers::run(),
+                            'LibreSpeed' => GetLibreSpeedSpeedtestServers::run(),
                         ]);
                     })
                     ->searchable(),

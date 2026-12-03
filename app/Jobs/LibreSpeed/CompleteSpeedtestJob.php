@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Jobs\Ookla;
+namespace App\Jobs\LibreSpeed;
 
 use App\Enums\ResultStatus;
 use App\Events\SpeedtestCompleted;

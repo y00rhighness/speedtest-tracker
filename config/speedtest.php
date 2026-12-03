@@ -25,6 +25,8 @@ return [
 
     'servers' => env('SPEEDTEST_SERVERS'),
 
+    'librespeed_local_json' => env('LIBRESPEED_LOCAL_JSON'),
+
     'blocked_servers' => env('SPEEDTEST_BLOCKED_SERVERS'),
 
     'interface' => env('SPEEDTEST_INTERFACE'),

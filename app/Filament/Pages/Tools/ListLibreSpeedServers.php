@@ -2,7 +2,7 @@
 
 namespace App\Filament\Pages\Tools;
 
-use App\Actions\GetOoklaSpeedtestServers;
+use App\Actions\GetLibreSpeedSpeedtestServers;
 use Filament\Actions\Action;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Concerns\InteractsWithForms;
@@ -11,7 +11,7 @@ use Filament\Notifications\Notification;
 use Filament\Pages\Page;
 use Filament\Schemas\Schema;
 
-class ListOoklaServers extends Page implements HasForms
+class ListLibreSpeedServers extends Page implements HasForms
 {
     use InteractsWithForms;
 
@@ -19,13 +19,13 @@ class ListOoklaServers extends Page implements HasForms
 
     protected static string|\UnitEnum|null $navigationGroup = 'Tools';
 
-    protected static ?string $title = 'List Ookla Servers';
+    protected static ?string $title = 'List LibreSpeed Servers';
 
-    protected static ?string $navigationLabel = 'List Ookla Servers';
+    protected static ?string $navigationLabel = 'List LibreSpeed Servers';
 
-    protected string $view = 'filament.pages.tools.list-ookla-servers';
+    protected string $view = 'filament.pages.tools.list-librespeed-servers';
 
-    protected static ?string $slug = 'tools/list-ookla-servers';
+    protected static ?string $slug = 'tools/list-librespeed-servers';
 
     public static function shouldRegisterNavigation(): bool
     {
@@ -46,7 +46,7 @@ class ListOoklaServers extends Page implements HasForms
         $this->isLoading = true;
 
         try {
-            $servers = GetOoklaSpeedtestServers::fetch();
+            $servers = GetLibreSpeedSpeedtestServers::fetch();
 
             $this->servers = json_encode($servers, JSON_PRETTY_PRINT);
 

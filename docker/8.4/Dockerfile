@@ -6,7 +6,7 @@ ARG WWWGROUP
 ARG NODE_VERSION=24
 ARG MYSQL_CLIENT="mysql-client"
 ARG POSTGRES_VERSION=17
-ARG SPEEDTEST_VERSION=1.2.0
+ARG LIBRESPEED_VERSION=1.0.15
 
 WORKDIR /var/www/html
 
@@ -46,17 +46,14 @@ RUN apt-get update && apt-get upgrade -y \
     && apt-get update \
     && apt-get install -y $MYSQL_CLIENT \
     && apt-get install -y postgresql-client-$POSTGRES_VERSION \
-    && ARCH=$(uname -m) \
-    && if [ "$ARCH" = "x86_64" ]; then \
-         PLATFORM="x86_64"; \
-       elif [ "$ARCH" = "aarch64" ]; then \
-         PLATFORM="aarch64"; \
-       else \
-         echo "Unsupported architecture: $ARCH"; exit 1; \
-       fi \
-    && curl -o /tmp/speedtest-cli.tgz -L \
-         "https://install.speedtest.net/app/cli/ookla-speedtest-$SPEEDTEST_VERSION-linux-$PLATFORM.tgz" \
-    && tar -xzf /tmp/speedtest-cli.tgz -C /usr/bin \
+    && ARCH=$(dpkg --print-architecture) \
+    && case "$ARCH" in \
+         amd64) SHA=78c94e6e9cdd69bc4c3fb393ef12a132363a0e9b3f725c5cfd193de5b66e11de ;; \
+         arm64) SHA=ebba182d9bc9cda28f2e1c3be829d71acd2440d4794b7aa7998ce4e40e8a2f0f ;; \
+         *) exit 1 ;; esac \
+    && curl -fsSL "https://github.com/librespeed/speedtest-cli/releases/download/v${LIBRESPEED_VERSION}/librespeed-cli_${LIBRESPEED_VERSION}_linux_${ARCH}.tar.gz" -o /tmp/librespeed.tgz \
+    && echo "$SHA  /tmp/librespeed.tgz" | sha256sum -c - \
+    && tar -xzf /tmp/librespeed.tgz -C /usr/local/bin librespeed-cli \
     && apt-get -y autoremove \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*

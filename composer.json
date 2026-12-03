@@ -1,7 +1,7 @@
 {
     "name": "alexjustesen/speedtest-tracker",
     "type": "project",
-    "description": "Self-hosted internet performance tracking application that runs speedtests using Ookla's Speedtest service",
+    "description": "Self-hosted internet performance tracking application that runs speedtests using LibreSpeed CLI",
     "homepage": "https://speedtest-tracker.dev",
     "keywords": [
         "tracker",

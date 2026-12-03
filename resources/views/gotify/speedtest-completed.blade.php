@@ -10,6 +10,10 @@ A new speedtest on **{{ config('app.name') }}** was completed using **{{ $servic
 - **Ping:** {{ $ping }}
 - **Download:** {{ $download }}
 - **Upload:** {{ $upload }}
+@if(is_numeric($packetLoss))
 - **Packet Loss:** {{ $packetLoss }} **%**
-- **Ookla Speedtest:** [{{ $speedtest_url }}]({{ $speedtest_url }})
+@endif
+@filled($speedtest_url)
+- **Shared result:** [{{ $speedtest_url }}]({{ $speedtest_url }})
+@endfilled
 - **URL:** [{{ $url }}]({{ $url }})

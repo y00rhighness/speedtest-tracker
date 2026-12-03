@@ -6,16 +6,16 @@ use Illuminate\Http\Response;
 use OpenApi\Attributes as OA;
 
 #[OA\PathItem(
-    path: '/api/v1/ookla',
-    description: 'Endpoints for retrieving Ookla speedtest servers and related resources.'
+    path: '/api/v1/librespeed',
+    description: 'Endpoints for retrieving LibreSpeed speedtest servers and related resources.'
 )]
-class OoklaAnnotations
+class LibreSpeedAnnotations
 {
     #[OA\Get(
-        path: '/api/v1/ookla/list-servers',
-        summary: 'List available Ookla speedtest servers',
-        description: 'Returns an array of available Ookla speedtest servers. Requires an API token with `ookla:list-servers` scope.',
-        operationId: 'listOoklaServers',
+        path: '/api/v1/librespeed/list-servers',
+        summary: 'List available LibreSpeed speedtest servers',
+        description: 'Returns an array of available LibreSpeed speedtest servers. Requires an API token with `ookla:list-servers` scope.',
+        operationId: 'listLibreSpeedServers',
         tags: ['Servers'],
         parameters: [
             new OA\Parameter(ref: '#/components/parameters/AcceptHeader'),

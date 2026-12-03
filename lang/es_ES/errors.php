@@ -9,7 +9,7 @@ return [
     'copied_to_clipboard' => 'Copiado al portapapeles',
 
     // Speedtest specific errors
-    'ookla_error' => 'Se ha producido un error al listar los servidores de prueba de velocidad, comprueba los registros',
+    'librespeed_error' => 'Se ha producido un error al listar los servidores de prueba de velocidad, comprueba los registros',
     'cron_invalid' => 'Expresión cron no válida',
 
     // Status fix command

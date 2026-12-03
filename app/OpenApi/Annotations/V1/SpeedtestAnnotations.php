@@ -13,7 +13,7 @@ class SpeedtestAnnotations
 {
     #[OA\Post(
         path: '/api/v1/speedtests/run',
-        summary: 'Run a new Ookla speedtest',
+        summary: 'Run a new LibreSpeed speedtest',
         operationId: 'runSpeedtest',
         tags: ['Speedtests'],
         parameters: [
@@ -21,7 +21,7 @@ class SpeedtestAnnotations
             new OA\Parameter(
                 name: 'server_id',
                 in: 'query',
-                description: 'Optional Ookla speedtest server ID',
+                description: 'Optional LibreSpeed speedtest server ID',
                 required: false,
                 schema: new OA\Schema(type: 'integer')
             ),
@@ -61,7 +61,7 @@ class SpeedtestAnnotations
 
     #[OA\Get(
         path: '/api/v1/speedtests/list-servers',
-        summary: 'List available Ookla speedtest servers',
+        summary: 'List available LibreSpeed speedtest servers',
         operationId: 'listSpeedtestServers',
         tags: ['Speedtests'],
         parameters: [

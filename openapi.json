@@ -5,8 +5,8 @@
         "version": "1.0.0"
     },
     "paths": {
-        "/api/v1/ookla": {
-            "description": "Endpoints for retrieving Ookla speedtest servers and related resources."
+        "/api/v1/librespeed": {
+            "description": "Endpoints for retrieving LibreSpeed speedtest servers and related resources."
         },
         "/api/v1/results": {
             "description": "Endpoints for retrieving speedtest results.",
@@ -269,14 +269,14 @@
                 }
             }
         },
-        "/api/v1/ookla/list-servers": {
+        "/api/v1/librespeed/list-servers": {
             "get": {
                 "tags": [
                     "Servers"
                 ],
-                "summary": "List available Ookla speedtest servers",
-                "description": "Returns an array of available Ookla speedtest servers. Requires an API token with `ookla:list-servers` scope.",
-                "operationId": "listOoklaServers",
+                "summary": "List available LibreSpeed speedtest servers",
+                "description": "Returns an array of available LibreSpeed speedtest servers. Requires an API token with `ookla:list-servers` scope.",
+                "operationId": "listLibreSpeedServers",
                 "parameters": [
                     {
                         "$ref": "#/components/parameters/AcceptHeader"
@@ -557,7 +557,7 @@
                 "tags": [
                     "Speedtests"
                 ],
-                "summary": "Run a new Ookla speedtest",
+                "summary": "Run a new LibreSpeed speedtest",
                 "operationId": "runSpeedtest",
                 "parameters": [
                     {
@@ -566,7 +566,7 @@
                     {
                         "name": "server_id",
                         "in": "query",
-                        "description": "Optional Ookla speedtest server ID",
+                        "description": "Optional LibreSpeed speedtest server ID",
                         "required": false,
                         "schema": {
                             "type": "integer"
@@ -632,7 +632,7 @@
                 "tags": [
                     "Speedtests"
                 ],
-                "summary": "List available Ookla speedtest servers",
+                "summary": "List available LibreSpeed speedtest servers",
                 "operationId": "listSpeedtestServers",
                 "parameters": [
                     {
@@ -1055,7 +1055,7 @@
                 "additionalProperties": false
             },
             "ServersCollection": {
-                "description": "Collection of Ookla speedtest servers",
+                "description": "Collection of LibreSpeed speedtest servers",
                 "properties": {
                     "data": {
                         "description": "List of server objects",

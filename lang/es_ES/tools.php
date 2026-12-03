@@ -1,6 +1,6 @@
 <?php
 
 return [
-    // Ookla server list
-    'ookla_servers' => 'Servidores de Ookla',
+    // LibreSpeed server list
+    'librespeed_servers' => 'Servidores de LibreSpeed',
 ];

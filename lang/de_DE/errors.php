@@ -9,7 +9,7 @@ return [
     'copied_to_clipboard' => 'In Zwischenablage kopiert',
 
     // Speedtest specific errors
-    'ookla_error' => 'Beim Auflisten von Speedtest Servern ist ein Fehler aufgetreten. Überprüfen Sie die Logs.',
+    'librespeed_error' => 'Beim Auflisten von Speedtest Servern ist ein Fehler aufgetreten. Überprüfen Sie die Logs.',
     'cron_invalid' => 'Ungültiger Cron-Ausdruck',
 
     // Status fix command

@@ -2,15 +2,15 @@
 
 namespace App\Http\Controllers\Api\V1;
 
-use App\Actions\GetOoklaSpeedtestServers;
+use App\Actions\GetLibreSpeedSpeedtestServers;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 
-class OoklaController extends ApiController
+class LibreSpeedController extends ApiController
 {
     /**
-     * GET /api/v1/ookla/list-servers
-     * List available Ookla speedtest servers.
+     * GET /api/v1/librespeed/list-servers
+     * List available LibreSpeed speedtest servers.
      */
     public function __invoke(Request $request)
     {
@@ -22,7 +22,7 @@ class OoklaController extends ApiController
             );
         }
 
-        $servers = GetOoklaSpeedtestServers::forApi();
+        $servers = GetLibreSpeedSpeedtestServers::forApi();
 
         return $this->sendResponse(
             data: $servers,

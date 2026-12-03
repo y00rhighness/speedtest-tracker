@@ -2,7 +2,7 @@
 
 namespace App\Actions;
 
-use App\Actions\Ookla\RunSpeedtest;
+use App\Actions\LibreSpeed\RunSpeedtest;
 use Cron\CronExpression;
 use Lorisleiva\Actions\Concerns\AsAction;
 

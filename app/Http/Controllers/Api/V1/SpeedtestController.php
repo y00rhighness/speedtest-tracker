@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers\Api\V1;
 
-use App\Actions\Ookla\RunSpeedtest as RunSpeedtestAction;
+use App\Actions\LibreSpeed\RunSpeedtest as RunSpeedtestAction;
 use App\Http\Resources\V1\ResultResource;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
@@ -12,7 +12,7 @@ class SpeedtestController extends ApiController
 {
     /**
      * POST /api/v1/speedtests/run
-     * Run a new Ookla speedtest.
+     * Run a new LibreSpeed speedtest.
      */
     public function __invoke(Request $request)
     {

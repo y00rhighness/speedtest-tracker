@@ -9,7 +9,7 @@ return [
     'copied_to_clipboard' => 'Copied to clipboard',
 
     // Speedtest specific errors
-    'ookla_error' => 'An error occurred when listing speedtest servers, check the logs.',
+    'librespeed_error' => 'An error occurred when listing speedtest servers, check the logs.',
     'cron_invalid' => 'Invalid cron expression',
 
     // Status fix command

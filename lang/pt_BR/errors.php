@@ -9,7 +9,7 @@ return [
     'copied_to_clipboard' => 'Copiado para o clipboard',
 
     // Speedtest specific errors
-    'ookla_error' => 'Ocorreu um erro ao listar servidores de velocidade, verifique os logs.',
+    'librespeed_error' => 'Ocorreu um erro ao listar servidores de velocidade, verifique os logs.',
     'cron_invalid' => 'Expressão cron inválida',
 
     // Status fix command

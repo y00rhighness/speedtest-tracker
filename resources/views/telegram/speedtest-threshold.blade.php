@@ -7,5 +7,7 @@ A new speedtest on **{{ config('app.name') }}** was completed using **{{ $servic
 @foreach ($metrics as $item)
 - **{{ $item['name'] }}** {{ $item['threshold'] }}: {{ $item['value'] }}
 @endforeach
-- **Ookla Speedtest:** {{ $speedtest_url }}
+@filled($speedtest_url)
+- **Shared result:** {{ $speedtest_url }}
+@endfilled
 - **URL:** {{ $url }}

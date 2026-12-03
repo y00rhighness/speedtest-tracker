@@ -11,5 +11,7 @@ A new speedtest on **{{ config('app.name') }}** was completed using **{{ $servic
 @endfilled
 
 ### Links
-- [View Ookla Results]({{ $speedtest_url }})
+@filled($speedtest_url)
+- [View shared result]({{ $speedtest_url }})
+@endfilled
 - [View Dashboard]({{ $url }})

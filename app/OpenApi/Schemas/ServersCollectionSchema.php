@@ -7,7 +7,7 @@ use OpenApi\Attributes as OA;
 #[OA\Schema(
     schema: 'ServersCollection',
     type: 'object',
-    description: 'Collection of Ookla speedtest servers',
+    description: 'Collection of LibreSpeed speedtest servers',
     properties: [
         new OA\Property(
             property: 'data',

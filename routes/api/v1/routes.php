@@ -1,6 +1,6 @@
 <?php
 
-use App\Http\Controllers\Api\V1\OoklaController;
+use App\Http\Controllers\Api\V1\LibreSpeedController;
 use App\Http\Controllers\Api\V1\ResultsController;
 use App\Http\Controllers\Api\V1\SpeedtestController;
 use App\Http\Controllers\Api\V1\StatsController;
@@ -19,7 +19,10 @@ Route::prefix('v1')->name('api.v1.')->group(function () {
     Route::post('/speedtests/run', SpeedtestController::class)
         ->name('speedtests.run');
 
-    Route::get('/ookla/list-servers', OoklaController::class)
+    Route::get('/librespeed/list-servers', LibreSpeedController::class)
+        ->name('librespeed.list-servers');
+
+    Route::get('/ookla/list-servers', LibreSpeedController::class)
         ->name('ookla.list-servers');
 
     Route::get('/stats', StatsController::class)

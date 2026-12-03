@@ -9,7 +9,7 @@ return [
     'copied_to_clipboard' => 'Gekopieerd naar klembord',
 
     // Speedtest specific errors
-    'ookla_error' => 'Er is een fout opgetreden tijdens het weergeven van snelheidstest servers, controleer de logbestanden.',
+    'librespeed_error' => 'Er is een fout opgetreden tijdens het weergeven van snelheidstest servers, controleer de logbestanden.',
     'cron_invalid' => 'Ongeldige cron expressie',
 
     // Status fix command

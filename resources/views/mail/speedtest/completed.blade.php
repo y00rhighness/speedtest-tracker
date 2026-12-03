@@ -23,9 +23,11 @@ A new speedtest was completed using **{{ $service }}**.
 View Results
 </x-mail::button>
 
+@filled($speedtest_url)
 <x-mail::button :url="$speedtest_url">
-View Results on Ookla
+View shared results
 </x-mail::button>
+@endfilled
 
 Thanks,<br>
 {{ config('app.name') }}
